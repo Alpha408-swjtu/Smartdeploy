@@ -1,0 +1,24 @@
+# permissions for end users to edit smartdeploys.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: smartdeploy-editor-role
+rules:
+- apiGroups:
+  - smartdeploys.upgrade.com
+  resources:
+  - smartdeploys
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - smartdeploys.upgrade.com
+  resources:
+  - smartdeploys/status
+  verbs:
+  - get

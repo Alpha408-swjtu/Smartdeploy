@@ -1,0 +1,32 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: manager-role
+rules:
+- apiGroups:
+  - smartdeploys.upgrade.com
+  resources:
+  - smartdeploys
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - smartdeploys.upgrade.com
+  resources:
+  - smartdeploys/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - smartdeploys.upgrade.com
+  resources:
+  - smartdeploys/status
+  verbs:
+  - get
+  - patch
+  - update

@@ -1,0 +1,17 @@
+domain: upgrade.com
+layout:
+- go.kubebuilder.io/v3
+multigroup: true
+projectName: smartdeploy
+repo: smart_deploy
+resources:
+- api:
+    crdVersion: v1
+    namespaced: true
+  controller: true
+  domain: upgrade.com
+  group: smartdeploys
+  kind: Smartdeploy
+  path: smart_deploy/apis/smartdeploys/v1
+  version: v1
+version: "3"
